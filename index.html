@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingrown Hair Care Guide — Patient Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF3EC;
+    --bg-soft:#F3E7DA;
+    --paper:#FFFFFF;
+    --ink:#251F1B;
+    --ink-soft:#6E6058;
+    --primary:#2F5D56;
+    --primary-dark:#1E3E38;
+    --primary-tint:#E4EEEC;
+    --accent:#C98A3D;
+    --accent-tint:#F6E9D3;
+    --danger:#A8412F;
+    --danger-tint:#F5E1DB;
+    --line: rgba(37,31,27,0.12);
+    --radius: 20px;
+    --shadow: 0 24px 48px -30px rgba(37,31,27,0.45);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; margin:0; font-weight:600; letter-spacing:-0.01em;}
+  p{margin:0;}
+  a{color:inherit;}
+  .icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--primary);
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{content:"";width:16px;height:1px;background:var(--primary);display:inline-block;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:96px 0 70px;
+    overflow:hidden;
+    background:
+      radial-gradient(60% 55% at 82% 8%, rgba(201,138,61,0.18), transparent 60%),
+      radial-gradient(50% 50% at 8% 92%, rgba(47,93,86,0.14), transparent 60%);
+  }
+  .hero-inner{max-width:760px;}
+  .hero .eyebrow{margin-bottom:22px; opacity:0; animation: fadeUp .7s ease forwards;}
+  .hero h1{
+    font-size:clamp(38px,6vw,64px);
+    line-height:1.04;
+    opacity:0; animation: fadeUp .7s ease .12s forwards;
+  }
+  .hero h1 em{font-style:italic; color:var(--primary);}
+  .hero p.lede{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:56ch;
+    opacity:0; animation: fadeUp .7s ease .24s forwards;
+  }
+  .hero .meta-row{
+    margin-top:34px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    opacity:0; animation: fadeUp .7s ease .36s forwards;
+  }
+  .pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    padding:8px 14px;
+    border-radius:100px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink-soft);
+  }
+  @keyframes fadeUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+  nav.jump{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(6px);
+    position:sticky; top:0; z-index:20;
+  }
+  nav.jump .wrap{
+    display:flex; gap:4px; overflow-x:auto;
+    padding-top:0; padding-bottom:0;
+    scrollbar-width:none;
+  }
+  nav.jump .wrap::-webkit-scrollbar{display:none;}
+  nav.jump a{
+    white-space:nowrap;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.04em;
+    text-decoration:none;
+    color:var(--ink-soft);
+    padding:14px 16px;
+    border-bottom:2px solid transparent;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  nav.jump a:hover{color:var(--primary); border-color:var(--accent);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:76px 0;}
+  section.alt{background:var(--paper);}
+  .section-head{max-width:640px; margin-bottom:40px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,36px); margin-top:14px;}
+  .section-head p{margin-top:14px; color:var(--ink-soft); font-size:16.5px;}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .hero .eyebrow,.hero h1,.hero p.lede,.hero .meta-row{animation:none; opacity:1;}
+  }
+
+  /* ---------- DIAGRAM ---------- */
+  .diagram-panel{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:36px; box-shadow:var(--shadow);
+  }
+  .figure-col{display:flex; flex-direction:column; align-items:center; gap:20px;}
+  .follicle-figure{width:100%; max-width:380px;}
+  .follicle-figure svg{width:100%; height:auto;}
+  #hairNormal, #hairIngrown, #inflammation, #bump{transition:opacity .55s ease;}
+  #hairIngrown, #inflammation, #bump{opacity:0;}
+  .state-ingrown #hairNormal{opacity:0;}
+  .state-ingrown #hairIngrown{opacity:1;}
+  .state-ingrown #inflammation{opacity:1; animation: pulse 2.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center;}
+  .state-ingrown #bump{opacity:1;}
+  @keyframes pulse{0%,100%{opacity:.28; transform:scale(1);} 50%{opacity:.5; transform:scale(1.08);}}
+
+  .toggle-group{display:inline-flex; background:var(--bg-soft); padding:4px; border-radius:100px; gap:2px;}
+  .toggle-group button{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.03em;
+    border:none; background:transparent; padding:10px 16px; border-radius:100px;
+    color:var(--ink-soft); cursor:pointer; transition:all .25s ease;
+  }
+  .toggle-group button[aria-pressed="true"]{background:var(--primary); color:#fff;}
+  .toggle-group button.danger-active[aria-pressed="true"]{background:var(--danger);}
+
+  .diagram-copy .caption{display:none; color:var(--ink-soft); font-size:16px; margin-top:6px;}
+  .diagram-copy .caption.active{display:block;}
+  .diagram-copy h3{font-size:21px; margin-bottom:10px;}
+  .diagram-copy .label{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  .diagram-legend{margin-top:20px; display:flex; flex-direction:column; gap:8px;}
+  .diagram-legend span.row{display:flex; gap:10px; align-items:baseline; font-size:14px; color:var(--ink-soft);}
+  .diagram-legend b{color:var(--ink); font-weight:600; min-width:96px; display:inline-block;}
+
+  @media (max-width:820px){
+    .diagram-panel{grid-template-columns:1fr; padding:26px;}
+  }
+
+  /* ---------- GRIDS / CARDS ---------- */
+  .grid{display:grid; gap:20px;}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:900px){
+    .grid.cols-3{grid-template-columns:repeat(2,1fr);}
+    .grid.cols-2{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .grid.cols-3{grid-template-columns:1fr;}
+  }
+
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    padding:26px; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .card .icon-badge{
+    width:44px;height:44px;border-radius:12px; background:var(--primary-tint); color:var(--primary);
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+  }
+  .card h3{font-size:18px; margin-bottom:8px; font-weight:600; font-family:'Inter',sans-serif;}
+  .card p{color:var(--ink-soft); font-size:15px;}
+
+  /* ---------- TIMELINE (self care) ---------- */
+  .timeline{position:relative; margin-top:8px;}
+  .timeline::before{
+    content:""; position:absolute; left:23px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--primary), var(--primary-tint));
+  }
+  .t-step{position:relative; padding-left:66px; margin-bottom:34px;}
+  .t-step:last-child{margin-bottom:0;}
+  .t-num{
+    position:absolute; left:0; top:0; width:48px; height:48px; border-radius:50%;
+    background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:15px; box-shadow:0 8px 18px -8px rgba(47,93,86,.6);
+  }
+  .t-step h3{font-size:17.5px; margin-bottom:6px;}
+  .t-step p{color:var(--ink-soft); font-size:15px;}
+  .t-product{
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--accent-tint); border-radius:12px; padding:14px 16px; margin-top:12px;
+  }
+  .t-product .icon-badge{
+    width:34px; height:34px; border-radius:9px; background:#fff; color:var(--accent);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .t-product .icon-badge .icon{width:18px; height:18px;}
+  .t-product .t-product-copy{font-size:14px; color:var(--ink-soft);}
+  .t-product .t-product-copy b{color:var(--ink); font-weight:600;}
+  .t-product a{color:var(--primary); font-weight:600; text-decoration:none; white-space:nowrap;}
+  .t-product a:hover{text-decoration:underline;}
+
+  /* ---------- CALLOUT ---------- */
+  .callout{
+    border-radius:var(--radius); padding:32px 34px; display:flex; gap:22px;
+    background:var(--danger-tint); border:1px solid rgba(168,65,47,0.25);
+  }
+  .callout .icon-badge{
+    width:48px; height:48px; border-radius:12px; background:var(--danger); color:#fff;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .callout h2{font-size:22px; color:var(--danger); margin-bottom:6px;}
+  .callout p.lead{color:#5c2a20; margin-bottom:16px; font-size:15.5px;}
+  .callout ul{margin:0; padding-left:0; list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:10px 24px;}
+  .callout li{font-size:14.5px; color:#5c2a20; display:flex; gap:8px; align-items:flex-start;}
+  .callout li::before{content:"—"; color:var(--danger); flex-shrink:0;}
+  @media (max-width:700px){.callout{flex-direction:column;} .callout ul{grid-template-columns:1fr;}}
+
+  /* ---------- SHOP ---------- */
+  .shop-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:26px;
+    display:flex; flex-direction:column; height:100%;
+  }
+  .shop-card .icon-badge{width:44px;height:44px;border-radius:12px; background:var(--accent-tint); color:var(--accent); display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+  .shop-card h3{font-size:17.5px; margin-bottom:6px;}
+  .shop-card p{color:var(--ink-soft); font-size:14.5px; flex-grow:1;}
+  .shop-card .brands{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); margin-top:14px; letter-spacing:.02em;}
+  .shop-card a.buy{
+    margin-top:16px; display:inline-flex; align-items:center; gap:8px;
+    font-size:13.5px; font-weight:600; color:var(--primary); text-decoration:none;
+    border:1px solid var(--primary); padding:10px 14px; border-radius:100px; width:fit-content;
+    transition:background .2s ease, color .2s ease;
+  }
+  .shop-card a.buy:hover{background:var(--primary); color:#fff;}
+  .shop-note{
+    margin-top:36px; background:var(--primary-tint); border-radius:14px; padding:18px 22px;
+    font-size:14px; color:var(--primary-dark);
+  }
+
+  /* ---------- PREVENTION list ---------- */
+  .prevent-list{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media (max-width:700px){.prevent-list{grid-template-columns:1fr;}}
+  .prevent-item{display:flex; gap:14px; align-items:flex-start; padding:18px; background:var(--paper); border:1px solid var(--line); border-radius:14px;}
+  .prevent-item .icon-badge{width:38px;height:38px;border-radius:10px; background:var(--primary-tint); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .prevent-item h3{font-size:15.5px; margin-bottom:4px;}
+  .prevent-item p{font-size:14px; color:var(--ink-soft);}
+
+  section:last-of-type{padding-bottom:96px;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Skin Care Guide</span>
+    <h1>Ingrown hairs, <em>explained</em> — and what actually helps.</h1>
+    <p class="lede">Here's the full picture: why it happens beneath the skin, and a simple daily routine — with exactly which products to use and how — to help it clear up and keep it from coming back.</p>
+    <div class="meta-row">
+      <span class="pill">4 min read</span>
+      <span class="pill">Reviewed against dermatology sources</span>
+      <span class="pill">Includes an Amazon.in shopping guide</span>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Section navigation">
+  <div class="wrap">
+    <a href="#mechanism">Why it happens</a>
+    <a href="#selfcare">Daily routine</a>
+    <a href="#prevention">Preventing it</a>
+    <a href="#shop">Shopping guide</a>
+  </div>
+</nav>
+
+<!-- ===================== MECHANISM ===================== -->
+<section id="mechanism">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The mechanism</span>
+      <h2>Why a hair grows the wrong way</h2>
+      <p>Toggle between the two states below — this is the exact process happening under the surface of your skin.</p>
+    </div>
+
+    <div class="diagram-panel reveal">
+      <div class="figure-col">
+        <div class="follicle-figure" id="follicleFigure">
+          <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross section diagram of skin and a hair follicle">
+            <defs>
+              <linearGradient id="epi" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F7E4D2"/>
+                <stop offset="1" stop-color="#F1D6BC"/>
+              </linearGradient>
+              <linearGradient id="derm" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#EFC9A9"/>
+                <stop offset="1" stop-color="#E3B190"/>
+              </linearGradient>
+            </defs>
+
+            <!-- dermis -->
+            <rect x="0" y="88" width="520" height="312" fill="url(#derm)"/>
+            <!-- epidermis with soft wavy top -->
+            <path d="M0 40 Q130 10 260 42 T520 38 V88 H0 Z" fill="url(#epi)"/>
+            <path d="M0 40 Q130 10 260 42 T520 38" fill="none" stroke="#D9A67F" stroke-width="2"/>
+
+            <!-- follicle canal -->
+            <path d="M232 300 C 236 230 244 160 262 46" fill="none" stroke="#D9A67F" stroke-width="16" stroke-linecap="round" opacity="0.55"/>
+            <!-- sebaceous gland -->
+            <ellipse cx="204" cy="222" rx="20" ry="13" fill="#E8B98F" stroke="#D19A6C" stroke-width="1.5" transform="rotate(-18 204 222)"/>
+            <!-- hair bulb -->
+            <ellipse cx="233" cy="303" rx="13" ry="10" fill="#8A5A3B"/>
+
+            <!-- normal hair: exits skin and stands proud -->
+            <path id="hairNormal" d="M233 303 C 238 240 246 170 262 60 C 268 30 284 4 300 -8" fill="none" stroke="#3A2A1E" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- ingrown hair: curls back under the epidermis instead of exiting -->
+            <path id="hairIngrown" d="M233 303 C 238 240 246 176 258 96 C 266 66 300 58 306 84 C 310 100 288 108 272 96" fill="none" stroke="#3A2A1E" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- inflammation halo -->
+            <circle id="inflammation" cx="272" cy="70" r="30" fill="#C0463A" opacity="0"/>
+
+            <!-- surface bump -->
+            <ellipse id="bump" cx="270" cy="46" rx="26" ry="14" fill="#E07F63" opacity="0"/>
+
+            <!-- labels -->
+            <text x="16" y="66" font-family="IBM Plex Mono, monospace" font-size="12" fill="#8A7A6E">EPIDERMIS</text>
+            <text x="16" y="130" font-family="IBM Plex Mono, monospace" font-size="12" fill="#8A7A6E">DERMIS</text>
+            <text x="330" y="230" font-family="IBM Plex Mono, monospace" font-size="12" fill="#8A7A6E">FOLLICLE CANAL</text>
+            <line x1="326" y1="226" x2="255" y2="200" stroke="#8A7A6E" stroke-width="1" stroke-dasharray="2 3"/>
+            <text x="330" y="264" font-family="IBM Plex Mono, monospace" font-size="12" fill="#8A7A6E">SEBACEOUS GLAND</text>
+            <line x1="326" y1="260" x2="220" y2="228" stroke="#8A7A6E" stroke-width="1" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+
+        <div class="toggle-group" role="group" aria-label="Toggle diagram state">
+          <button type="button" id="btnNormal" aria-pressed="true">Normal regrowth</button>
+          <button type="button" id="btnIngrown" aria-pressed="false">Ingrown hair</button>
+        </div>
+      </div>
+
+      <div class="diagram-copy">
+        <span class="label">What's shown</span>
+        <p class="caption active" id="captionNormal">
+          <h3>Hair travels straight up and out</h3>
+          Normally, a hair grows up through its follicle canal and exits cleanly at the skin's surface. The opening stays clear, so there's nothing for the body to react to.
+        </p>
+        <p class="caption" id="captionIngrown">
+          <h3>The tip curls back and re-enters the skin</h3>
+          After shaving, waxing, or plucking, the regrowing hair can be cut at a sharp angle, or the follicle opening can get blocked by dead skin. Either way, the tip curves sideways instead of exiting — piercing back into the surrounding tissue. Your body treats it like a splinter: the area turns red, swells slightly, and often itches or aches.
+        </p>
+        <div class="diagram-legend">
+          <span class="row"><b>Most affected</b> Beard/neck, legs, underarms, bikini line</span>
+          <span class="row"><b>Higher risk</b> Curly or coarse hair, frequent shaving</span>
+          <span class="row"><b>Usually</b> Resolves on its own within 1–2 weeks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SELF CARE ===================== -->
+<section id="selfcare">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Self-care, in order</span>
+      <h2>Your daily routine — what to do and what to use</h2>
+      <p>A simple sequence to follow every day. Stick with it for 1–2 weeks and most ingrown hairs settle on their own.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="t-step">
+        <div class="t-num">1</div>
+        <h3>Pause hair removal in that spot</h3>
+        <p>Stop shaving, waxing, or tweezing the area entirely until the bump has fully settled — continuing disturbs it further. Nothing to buy for this one.</p>
+      </div>
+      <div class="t-step">
+        <div class="t-num">2</div>
+        <h3>Warm compress, 2–3 times a day</h3>
+        <p>Hold a clean, warm (not hot) damp cloth on the area for 3–5 minutes. It softens the skin and can encourage the trapped hair to release on its own — just a washcloth and warm water.</p>
+      </div>
+      <div class="t-step">
+        <div class="t-num">3</div>
+        <h3>Exfoliate every evening</h3>
+        <p>Clears the dead skin that's blocking the follicle opening. Pick whichever fits your routine — or alternate both across the week:</p>
+        <div class="t-product">
+          <div class="icon-badge"><svg class="icon"><use href="#i-orbit"/></svg></div>
+          <div class="t-product-copy"><b>Exfoliating glove or mitt</b> — use 2–3× a week in the shower. Gentle circular motions for 30 seconds over the area, then rinse well. Never scrub hard, and skip it on days the skin feels raw. <a href="https://www.amazon.in/s?k=exfoliating+gloves+for+body" target="_blank" rel="noopener">Shop this →</a></div>
+        </div>
+        <div class="t-product">
+          <div class="icon-badge"><svg class="icon"><use href="#i-drop"/></svg></div>
+          <div class="t-product-copy"><b>Salicylic or glycolic acid serum</b> — apply a thin layer at night on clean, dry skin, and let it absorb for a few minutes before moisturizer. Start every other night for the first week to check how your skin takes it. <a href="https://www.amazon.in/s?k=salicylic+acid+exfoliating+serum" target="_blank" rel="noopener">Shop this →</a></div>
+        </div>
+      </div>
+      <div class="t-step">
+        <div class="t-num">4</div>
+        <h3>Soothe it right after hair removal</h3>
+        <p>Once you resume shaving or waxing, calm the skin immediately afterward, before a new bump can form.</p>
+        <div class="t-product">
+          <div class="icon-badge"><svg class="icon"><use href="#i-bottle"/></svg></div>
+          <div class="t-product-copy"><b>Tea tree or witch hazel after-shave serum</b> — roll or pat on right after shaving or waxing, while skin is still slightly damp. A thin, even layer is enough. <a href="https://www.amazon.in/s?k=ingrown+hair+serum+tea+tree" target="_blank" rel="noopener">Shop this →</a></div>
+        </div>
+      </div>
+      <div class="t-step">
+        <div class="t-num">5</div>
+        <h3>Only lift a hair you can clearly see</h3>
+        <div class="t-product">
+          <div class="icon-badge"><svg class="icon"><use href="#i-pinch"/></svg></div>
+          <div class="t-product-copy"><b>Sterile fine-point tweezers</b> — wipe the tips with alcohol before and after each use. Gently guide the visible tip up and out — never dig or press for a hair you can't actually see. <a href="https://www.amazon.in/s?k=sterile+fine+point+tweezers" target="_blank" rel="noopener">Shop this →</a></div>
+        </div>
+      </div>
+      <div class="t-step">
+        <div class="t-num">6</div>
+        <h3>Moisturize, morning and night</h3>
+        <div class="t-product">
+          <div class="icon-badge"><svg class="icon"><use href="#i-bottle"/></svg></div>
+          <div class="t-product-copy"><b>Fragrance-free moisturizer</b> — smooth a small amount over the area twice a day to keep the skin barrier calm and reduce friction from clothing. <a href="https://www.amazon.in/s?k=fragrance+free+body+moisturizer" target="_blank" rel="noopener">Shop this →</a></div>
+        </div>
+      </div>
+      <div class="t-step">
+        <div class="t-num">7</div>
+        <h3>Don't pick, squeeze, or scratch</h3>
+        <p>This is the single biggest cause of infection and lasting dark marks — however tempting, hands off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PREVENTION ===================== -->
+<section id="prevention" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Going forward</span>
+      <h2>Lowering the odds of the next one</h2>
+      <p>Small changes to your hair-removal routine make an outsized difference, especially if your hair is thick, coarse, or curly.</p>
+    </div>
+    <div class="prevent-list reveal">
+      <div class="prevent-item">
+        <div class="icon-badge"><svg class="icon"><use href="#i-orbit"/></svg></div>
+        <div><h3>Exfoliate 2–3× a week</h3><p>Clears dead skin before it can block a follicle opening — do this before shaving or waxing, not right after.</p></div>
+      </div>
+      <div class="prevent-item">
+        <div class="icon-badge"><svg class="icon"><use href="#i-razor"/></svg></div>
+        <div><h3>Shave with the grain</h3><p>Use a sharp, single or double-blade razor and shave in the direction hair grows, not against it.</p></div>
+      </div>
+      <div class="prevent-item">
+        <div class="icon-badge"><svg class="icon"><use href="#i-bottle"/></svg></div>
+        <div><h3>Soften skin first</h3><p>Shave after a warm shower with a proper gel or cream, and avoid pulling skin taut while you shave.</p></div>
+      </div>
+      <div class="prevent-item">
+        <div class="icon-badge"><svg class="icon"><use href="#i-calendar"/></svg></div>
+        <div><h3>Rinse blades, replace often</h3><p>A dull or clogged blade tugs at hair rather than cutting cleanly, increasing irritation.</p></div>
+      </div>
+      <div class="prevent-item">
+        <div class="icon-badge"><svg class="icon"><use href="#i-shield"/></svg></div>
+        <div><h3>Moisturize after every session</h3><p>Calms the skin barrier and reduces the friction that encourages regrowth to curl inward.</p></div>
+      </div>
+      <div class="prevent-item">
+        <div class="icon-badge"><svg class="icon"><use href="#i-laser"/></svg></div>
+        <div><h3>Consider laser or electrolysis</h3><p>If this keeps happening in the same spot, reducing hair growth there may solve the problem at the root.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SHOP ===================== -->
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Building your routine</span>
+      <h2>What to pick up — available on Amazon.in</h2>
+      <p>These are product <em>categories</em>, not specific endorsements. Each link opens an Amazon.in search so you can compare current listings, reviews, and prices yourself.</p>
+    </div>
+    <div class="grid cols-3 reveal">
+      <div class="shop-card">
+        <div class="icon-badge"><svg class="icon"><use href="#i-orbit"/></svg></div>
+        <h3>Exfoliating glove or mitt</h3>
+        <p>A soft textured glove used with your regular body wash clears dead skin without harsh scrubbing — use before hair removal, not on an active bump.</p>
+        <a class="buy" href="https://www.amazon.in/s?k=exfoliating+gloves+for+body" target="_blank" rel="noopener">Search on Amazon.in <svg class="icon" style="width:15px;height:15px;"><use href="#i-cart"/></svg></a>
+      </div>
+      <div class="shop-card">
+        <div class="icon-badge"><svg class="icon"><use href="#i-drop"/></svg></div>
+        <h3>Salicylic or glycolic acid serum</h3>
+        <p>A leave-on BHA/AHA serum keeps the follicle opening clear over time. Indian brands you'll commonly see include Minimalist and The Derma Co.</p>
+        <span class="brands">e.g. "salicylic acid 2% serum"</span>
+        <a class="buy" href="https://www.amazon.in/s?k=salicylic+acid+exfoliating+serum" target="_blank" rel="noopener">Search on Amazon.in <svg class="icon" style="width:15px;height:15px;"><use href="#i-cart"/></svg></a>
+      </div>
+      <div class="shop-card">
+        <div class="icon-badge"><svg class="icon"><use href="#i-bottle"/></svg></div>
+        <h3>Soothing after-shave serum</h3>
+        <p>Roll-on or gel formulas with tea tree oil or witch hazel calm redness right after shaving or waxing, before a bump has a chance to form.</p>
+        <a class="buy" href="https://www.amazon.in/s?k=ingrown+hair+serum+tea+tree" target="_blank" rel="noopener">Search on Amazon.in <svg class="icon" style="width:15px;height:15px;"><use href="#i-cart"/></svg></a>
+      </div>
+      <div class="shop-card">
+        <div class="icon-badge"><svg class="icon"><use href="#i-pinch"/></svg></div>
+        <h3>Sterile fine-point tweezers</h3>
+        <p>For gently lifting a hair tip that's clearly visible near the surface. Wipe with alcohol before and after each use.</p>
+        <a class="buy" href="https://www.amazon.in/s?k=sterile+fine+point+tweezers" target="_blank" rel="noopener">Search on Amazon.in <svg class="icon" style="width:15px;height:15px;"><use href="#i-cart"/></svg></a>
+      </div>
+      <div class="shop-card">
+        <div class="icon-badge"><svg class="icon"><use href="#i-bottle"/></svg></div>
+        <h3>Fragrance-free moisturizer</h3>
+        <p>A plain, gentle lotion for daily aftercare — fragrance and heavy actives can irritate skin that's already inflamed.</p>
+        <a class="buy" href="https://www.amazon.in/s?k=fragrance+free+body+moisturizer" target="_blank" rel="noopener">Search on Amazon.in <svg class="icon" style="width:15px;height:15px;"><use href="#i-cart"/></svg></a>
+      </div>
+      <div class="shop-card">
+        <div class="icon-badge"><svg class="icon"><use href="#i-razor"/></svg></div>
+        <h3>A better razor</h3>
+        <p>A single or twin-blade razor designed for sensitive skin, replaced regularly, cuts more cleanly than a dull multi-blade one.</p>
+        <a class="buy" href="https://www.amazon.in/s?k=single+blade+razor+sensitive+skin" target="_blank" rel="noopener">Search on Amazon.in <svg class="icon" style="width:15px;height:15px;"><use href="#i-cart"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Icon symbol library -->
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <symbol id="i-bump" viewBox="0 0 24 24"><circle cx="12" cy="14" r="5"/><path d="M9 9 Q12 4 15 9"/></symbol>
+    <symbol id="i-itch" viewBox="0 0 24 24"><path d="M3 12q2-4 4 0t4 0 4 0 4 0"/></symbol>
+    <symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12 12c0-2 2-3 3-1s-1 4-3 3-2-4 0-5 5 1 4 4-4 4-6 2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 1 1-12 0c0-3.5 3-7 6-11z"/></symbol>
+    <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-triangle" viewBox="0 0 24 24"><path d="M12 4l9 15H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c2 3-1 4.5-1 7.5 0 2 1.8 3 3 2 1 3-1 6.5-4 6.5-3.2 0-6-2.3-6-6.2 0-4 3-6 3-9.3 2 1 3 0 5-0.5z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+    <symbol id="i-needle" viewBox="0 0 24 24"><path d="M4 20L16 8"/><path d="M13 5l6 6"/><circle cx="18.5" cy="5.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tube" viewBox="0 0 24 24"><path d="M9 3h6l1 4-2 2v9a3 3 0 0 1-3 3 3 3 0 0 1-3-3v-9L8 7z"/></symbol>
+    <symbol id="i-capsule" viewBox="0 0 24 24"><rect x="2" y="9" width="20" height="6" rx="3"/><line x1="12" y1="9" x2="12" y2="15"/></symbol>
+    <symbol id="i-laser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/></symbol>
+    <symbol id="i-razor" viewBox="0 0 24 24"><rect x="5" y="4" width="4" height="16" rx="1"/><path d="M9 6h9l-2 3H9zM9 12h9l-2 3H9z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M4 4h2l2.4 12.2a2 2 0 0 0 2 1.8h7.2a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="20" r="1.3" fill="currentColor" stroke="none"/><circle cx="17" cy="20" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 3h4v3l2 2v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2z"/><path d="M9 12h6"/></symbol>
+    <symbol id="i-pinch" viewBox="0 0 24 24"><path d="M6 5l9 9M18 5L9 14"/><circle cx="7.5" cy="16.5" r="2"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M18 6l1 3-3-1z" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<script>
+  // Toggle diagram state
+  const figure = document.getElementById('follicleFigure');
+  const btnNormal = document.getElementById('btnNormal');
+  const btnIngrown = document.getElementById('btnIngrown');
+  const capNormal = document.getElementById('captionNormal');
+  const capIngrown = document.getElementById('captionIngrown');
+
+  function setState(ingrown){
+    figure.classList.toggle('state-ingrown', ingrown);
+    btnNormal.setAttribute('aria-pressed', String(!ingrown));
+    btnIngrown.setAttribute('aria-pressed', String(ingrown));
+    btnIngrown.classList.toggle('danger-active', true);
+    capNormal.classList.toggle('active', !ingrown);
+    capIngrown.classList.toggle('active', ingrown);
+  }
+  btnNormal.addEventListener('click', () => setState(false));
+  btnIngrown.addEventListener('click', () => setState(true));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>
