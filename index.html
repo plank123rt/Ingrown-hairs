@@ -53,6 +53,20 @@
   }
   .eyebrow::before{content:"";width:16px;height:1px;background:var(--primary);display:inline-block;}
 
+  .brand-bar{
+    padding:24px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .brand-bar .wrap{display:flex; align-items:center;}
+  .brand-mark{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:32px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--primary);
+  }
+
   /* ---------- HERO ---------- */
   header.hero{
     position:relative;
@@ -276,6 +290,12 @@
 </style>
 </head>
 <body>
+
+<div class="brand-bar">
+  <div class="wrap">
+    <h2 class="brand-mark">Orcasho</h2>
+  </div>
+</div>
 
 <header class="hero">
   <div class="wrap hero-inner">
